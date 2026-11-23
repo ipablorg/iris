@@ -40,18 +40,18 @@
     });
   });
 
-  // Stacked bar chart (USD M per year by vertical) — Business Case figures
+  // Stacked bar chart: TPV (USD M per year by vertical) — Business Case figures
   const data = [
-    { label: 'Año 1', ecom: 1.2, comex: 0.5, tech: 0.3 },
-    { label: 'Año 2', ecom: 3.6, comex: 1.5, tech: 0.9 },
-    { label: 'Año 3', ecom: 6.0, comex: 2.3, tech: 1.5 },
+    { label: 'Año 1', ecom: 80, comex: 50, tech: 30 },
+    { label: 'Año 2', ecom: 240, comex: 150, tech: 90 },
+    { label: 'Año 3', ecom: 400, comex: 230, tech: 150 },
   ];
   const svg = document.getElementById('chart'); if (!svg) return;
-  const W = 640, H = 320, padL = 56, padR = 20, padT = 24, padB = 44, max = 10;
+  const W = 640, H = 320, padL = 56, padR = 20, padT = 24, padB = 44, max = 800;
   const ih = H - padT - padB, iw = W - padL - padR, y = v => padT + ih - (v / max) * ih;
   const ns = 'http://www.w3.org/2000/svg', el = (t, a, txt) => { const n = document.createElementNS(ns, t); for (const k in a) n.setAttribute(k, a[k]); if (txt != null) n.textContent = txt; return n; };
   // grid + axis
-  for (let v = 0; v <= max; v += 2) {
+  for (let v = 0; v <= max; v += 200) {
     svg.appendChild(el('line', { x1: padL, x2: W - padR, y1: y(v), y2: y(v), stroke: '#DBE8E5', 'stroke-width': 1 }));
     svg.appendChild(el('text', { x: padL - 10, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#59706E', 'font-family': 'JetBrains Mono, monospace' }, v + ' M'));
   }
@@ -61,10 +61,10 @@
     [['ecom', '#004747'], ['comex', '#12A37A'], ['tech', '#6BF0B2']].forEach(([k, c]) => {
       const v = d[k], top = y(acc + v), h = y(acc) - top;
       svg.appendChild(el('rect', { x, y: top, width: bw, height: h, fill: c, rx: 3 }));
-      if (h > 16) svg.appendChild(el('text', { x: x + bw / 2, y: top + h / 2 + 4, 'text-anchor': 'middle', 'font-size': 11, fill: k === 'tech' ? '#004747' : '#fff', 'font-family': 'Inter, sans-serif', 'font-weight': 600 }, v.toFixed(1).replace('.', ',')));
+      if (h > 16) svg.appendChild(el('text', { x: x + bw / 2, y: top + h / 2 + 4, 'text-anchor': 'middle', 'font-size': 11, fill: k === 'tech' ? '#004747' : '#fff', 'font-family': 'Inter, sans-serif', 'font-weight': 600 }, String(v)));
       acc += v;
     });
-    svg.appendChild(el('text', { x: x + bw / 2, y: y(acc) - 8, 'text-anchor': 'middle', 'font-size': 13, fill: '#004747', 'font-family': 'Manrope, sans-serif', 'font-weight': 800 }, 'USD ' + acc.toFixed(1).replace('.', ',') + ' M'));
+    svg.appendChild(el('text', { x: x + bw / 2, y: y(acc) - 8, 'text-anchor': 'middle', 'font-size': 13, fill: '#004747', 'font-family': 'Manrope, sans-serif', 'font-weight': 800 }, 'USD ' + acc + ' M'));
     svg.appendChild(el('text', { x: x + bw / 2, y: H - 16, 'text-anchor': 'middle', 'font-size': 12, fill: '#3E5A58', 'font-family': 'Inter, sans-serif', 'font-weight': 500 }, d.label));
   });
 })();
