@@ -290,7 +290,7 @@ footer a{color:#BFE0D8}
 .builder{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0;display:flex;flex-direction:column;gap:8px}
 .builder.lead{grid-column:span 2;background:var(--teal);border-color:transparent;color:#fff}
 .builder.lead h4,.builder.lead .pay b{color:#fff}.builder.lead p{color:#DBE8E5}.builder.lead .front,.builder.lead .runs{color:var(--mint)}
-.builder.kam{background:var(--bg-3);border-color:transparent;grid-column:span 2}
+.builder.kam{background:var(--bg-3);border-color:transparent;grid-column:1/-1}
 .builder .front{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:0}
 .builder h4{font-family:var(--display);font-size:18px;color:var(--teal);margin:0;line-height:1.2}
 .builder p{font-size:14px;color:var(--fg-2);margin:0}
@@ -308,3 +308,13 @@ footer a{color:#BFE0D8}
 .team-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
 @media (max-width:900px){.builders,.agents{grid-template-columns:repeat(2,minmax(0,1fr))}.builder.kam{grid-column:auto}.team-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.builders,.agents{grid-template-columns:minmax(0,1fr)}.builder.lead,.builder.kam{grid-column:auto}.split6040{grid-template-columns:1fr}.split6040 .seg{min-height:auto}}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rule{border-top:3px solid var(--green);background:var(--bg-2);border-radius:0 0 14px 14px;padding:16px 18px;min-width:0}
+.rule i{font-style:normal;font-family:var(--display);font-weight:800;color:var(--green);font-size:22px}
+.rule h4{font-family:var(--display);font-size:16px;color:var(--teal);margin:4px 0 6px}
+.rule p{font-size:13.5px;color:var(--fg-2);margin:0}
+.agent dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:8px 0 0;font-size:12.5px}
+.agent dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);padding-top:2px}
+.agent dd{margin:0;color:var(--fg)}
+@media (max-width:900px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}}
