@@ -264,3 +264,15 @@ footer a{color:#BFE0D8}
 /* keep figures on one line; narrow screens scroll the table instead */
 .table th, .table td.r { white-space: nowrap; }
 @media (max-width: 640px) { .table td:first-child { white-space: nowrap; } }
+
+/* Rewards block (e-commerce panel) */
+.rewards{grid-column:1/-1;background:var(--teal);color:#fff;border-radius:14px;padding:20px 22px;min-width:0}
+.rewards .tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 8px}
+.rewards h4{font-family:var(--display);font-size:20px;line-height:1.2;color:#fff;margin:0 0 8px;letter-spacing:-.01em;text-transform:none}
+.rewards p{font-size:14px;color:#DBE8E5;margin:0 0 10px}
+.rewards ul{margin:0 0 12px;padding-left:18px;font-size:14px;color:#fff}
+.rewards li{margin:4px 0}.rewards li::marker{color:var(--mint)}
+.rewards .fine{font-size:12px;color:#9FC4BE;margin:0}
+.panel .closing{grid-column:1/-1;margin:6px 0 0;padding:16px 20px;border-left:4px solid var(--green);background:var(--bg-3);border-radius:0 12px 12px 0;font-family:var(--display);font-weight:700;font-size:18px;color:var(--teal)}
+@media (max-width: 860px) { .panel { grid-template-columns: minmax(0,1fr); } .panel > * { min-width: 0; } }
+@media (max-width: 640px) { .panel .table th, .panel .table td, .panel .table td.r, .panel .table td:first-child { white-space: normal; } .panel .metric b { font-size: 20px; } }
